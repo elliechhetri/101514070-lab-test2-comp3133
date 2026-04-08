@@ -1,0 +1,75 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1 class="page-title">🏰 Harry Potter Characters Filter</h1>
+    <p class="page-subtitle">Filter characters by their Hogwarts house</p>
+
+    <mat-form-field appearance="outline" class="house-select">
+      <mat-label>Select a House</mat-label>
+      <mat-icon matPrefix>home</mat-icon>
+      <mat-select [formControl]="selectedHouse" (selectionChange)="onHouseChange($event.value)">
+        @for (house of houses; track house) {
+          <mat-option [value]="house">
+            @switch (house) {
+              @case ('Gryffindor') { 🦁 Gryffindor }
+              @case ('Slytherin') { 🐍 Slytherin }
+              @case ('Hufflepuff') { 🦡 Hufflepuff }
+              @case ('Ravenclaw') { 🦅 Ravenclaw }
+            }
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="60" color="accent"></mat-spinner>
+      <p class="loading-text">Loading {{ selectedHouse.value }} members...</p>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="error-container">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ error() }}</p>
+    </div>
+  }
+
+  @if (!loading() && !error()) {
+    <div class="house-banner" [class]="getHouseBadgeClass(selectedHouse.value || '')">
+      <h2>{{ selectedHouse.value }} — {{ characters().length }} Members</h2>
+    </div>
+
+    <div class="characters-grid">
+      @for (character of characters(); track character.id) {
+        <mat-card class="character-card" (click)="onCharacterClick(character)">
+          <div class="image-wrapper">
+            @if (character.image) {
+              <img [src]="character.image" [alt]="character.name" class="character-image">
+            } @else {
+              <div class="no-image">
+                <mat-icon>person</mat-icon>
+              </div>
+            }
+          </div>
+          <mat-card-content class="card-body">
+            <h3 class="name">{{ character.name }}</h3>
+            @if (character.actor) {
+              <p class="actor">Actor: {{ character.actor }}</p>
+            }
+            <span class="house-tag" [class]="getHouseBadgeClass(character.house)">
+              {{ character.house || 'No House' }}
+            </span>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+
+    @if (characters().length === 0) {
+      <div class="no-results">
+        <mat-icon>search_off</mat-icon>
+        <p>No characters found for this house.</p>
+      </div>
+    }
+  }
+</div>

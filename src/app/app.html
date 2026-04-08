@@ -1,0 +1,15 @@
+<mat-toolbar color="primary" class="app-toolbar">
+  <mat-icon class="toolbar-icon">auto_fix_high</mat-icon>
+  <span class="toolbar-title">Harry Potter Universe</span>
+  <span class="spacer"></span>
+  <a mat-button routerLink="/characters" routerLinkActive="active-link">
+    <mat-icon>people</mat-icon> All Characters
+  </a>
+  <a mat-button routerLink="/filter" routerLinkActive="active-link">
+    <mat-icon>filter_list</mat-icon> Filter by House
+  </a>
+</mat-toolbar>
+
+<main class="main-content">
+  <router-outlet />
+</main>

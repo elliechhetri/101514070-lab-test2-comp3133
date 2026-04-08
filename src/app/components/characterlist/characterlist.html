@@ -1,0 +1,78 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1 class="page-title">
+      <span class="magic-wand">⚡</span> Harry Potter Characters
+    </h1>
+    <p class="page-subtitle">Explore the wizarding world's most famous characters</p>
+
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search characters by name or house...</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput [formControl]="searchControl" placeholder="e.g. Harry, Gryffindor...">
+    </mat-form-field>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="60" color="accent"></mat-spinner>
+      <p class="loading-text">Summoning characters from Hogwarts...</p>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="error-container">
+      <mat-icon class="error-icon">error_outline</mat-icon>
+      <p>{{ error() }}</p>
+    </div>
+  }
+
+  @if (!loading() && !error()) {
+    <p class="result-count">
+      Showing <strong>{{ filteredCharacters().length }}</strong> of {{ characters().length }} characters
+    </p>
+
+    <div class="characters-grid">
+      @for (character of filteredCharacters(); track character.id) {
+        <mat-card class="character-card" (click)="onCharacterClick(character)">
+          <div class="card-image-wrapper">
+            @if (character.image) {
+              <img [src]="character.image" [alt]="character.name" class="character-image">
+            } @else {
+              <div class="no-image">
+                <mat-icon>person</mat-icon>
+              </div>
+            }
+            @switch (character.house.toLowerCase()) {
+              @case ('gryffindor') {
+                <span class="house-badge gryffindor">🦁 Gryffindor</span>
+              }
+              @case ('slytherin') {
+                <span class="house-badge slytherin">🐍 Slytherin</span>
+              }
+              @case ('hufflepuff') {
+                <span class="house-badge hufflepuff">🦡 Hufflepuff</span>
+              }
+              @case ('ravenclaw') {
+                <span class="house-badge ravenclaw">🦅 Ravenclaw</span>
+              }
+              @default {
+                <span class="house-badge no-house">No House</span>
+              }
+            }
+          </div>
+          <mat-card-content class="card-content">
+            <h3 class="character-name">{{ character.name }}</h3>
+            <p class="character-species">{{ character.species || 'Unknown species' }}</p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+
+    @if (filteredCharacters().length === 0) {
+      <div class="no-results">
+        <mat-icon>search_off</mat-icon>
+        <p>No characters found matching your search.</p>
+      </div>
+    }
+  }
+</div>

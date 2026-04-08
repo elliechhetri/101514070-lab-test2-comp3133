@@ -1,0 +1,134 @@
+<div class="page-container">
+  <button mat-stroked-button class="back-btn" (click)="goBack()">
+    <mat-icon>arrow_back</mat-icon> Back to Characters
+  </button>
+
+  @if (loading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="60"></mat-spinner>
+      <p class="loading-text">Loading character details...</p>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="error-container">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ error() }}</p>
+    </div>
+  }
+
+  @if (!loading() && !error() && character()) {
+    <mat-card class="details-card">
+      <div class="card-layout">
+        <div class="image-section">
+          @if (character()!.image) {
+            <img [src]="character()!.image" [alt]="character()!.name" class="character-image">
+          } @else {
+            <div class="no-image">
+              <mat-icon>person</mat-icon>
+            </div>
+          }
+          <div class="house-badge-large" [class]="getHouseClass(character()!.house)">
+            @switch (character()!.house.toLowerCase()) {
+              @case ('gryffindor') { 🦁 Gryffindor }
+              @case ('slytherin') { 🐍 Slytherin }
+              @case ('hufflepuff') { 🦡 Hufflepuff }
+              @case ('ravenclaw') { 🦅 Ravenclaw }
+              @default { 🏠 No House }
+            }
+          </div>
+        </div>
+
+        <div class="info-section">
+          <h1 class="character-name">{{ character()!.name }}</h1>
+          <mat-divider class="divider"></mat-divider>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <mat-icon class="info-icon">science</mat-icon>
+              <div>
+                <span class="info-label">Species</span>
+                <span class="info-value">{{ character()!.species || 'Unknown' }}</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <mat-icon class="info-icon">home</mat-icon>
+              <div>
+                <span class="info-label">House</span>
+                <span class="info-value" [class]="'house-text ' + getHouseClass(character()!.house)">
+                  {{ character()!.house || 'No house' }}
+                </span>
+              </div>
+            </div>
+            <div class="info-item">
+              <mat-icon class="info-icon">auto_fix_high</mat-icon>
+              <div>
+                <span class="info-label">Wizard</span>
+                <span class="info-value">{{ character()!.wizard ? 'Yes' : 'No' }}</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <mat-icon class="info-icon">family_restroom</mat-icon>
+              <div>
+                <span class="info-label">Ancestry</span>
+                <span class="info-value">{{ character()!.ancestry || 'Unknown' }}</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <mat-icon class="info-icon">movie</mat-icon>
+              <div>
+                <span class="info-label">Actor</span>
+                <span class="info-value actor-name">{{ character()!.actor || 'Unknown' }}</span>
+              </div>
+            </div>
+            @if (character()!.patronus) {
+              <div class="info-item">
+                <mat-icon class="info-icon">star</mat-icon>
+                <div>
+                  <span class="info-label">Patronus</span>
+                  <span class="info-value">{{ character()!.patronus }}</span>
+                </div>
+              </div>
+            }
+          </div>
+
+          <mat-divider class="divider"></mat-divider>
+
+          <div class="wand-section">
+            <h3 class="section-title">
+              <mat-icon>edit</mat-icon> Wand Details
+            </h3>
+            <div class="wand-grid">
+              <div class="wand-item">
+                <span class="wand-label">Wood</span>
+                <span class="wand-value">{{ character()!.wand.wood || 'Unknown' }}</span>
+              </div>
+              <div class="wand-item">
+                <span class="wand-label">Core</span>
+                <span class="wand-value">{{ character()!.wand.core || 'Unknown' }}</span>
+              </div>
+              <div class="wand-item">
+                <span class="wand-label">Length</span>
+                <span class="wand-value">{{ character()!.wand.length ? character()!.wand.length + '"' : 'Unknown' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="status-chips">
+            @if (character()!.hogwartsStudent) {
+              <span class="status-chip student">🎓 Hogwarts Student</span>
+            }
+            @if (character()!.hogwartsStaff) {
+              <span class="status-chip staff">📚 Hogwarts Staff</span>
+            }
+            @if (character()!.alive) {
+              <span class="status-chip alive">💚 Alive</span>
+            } @else {
+              <span class="status-chip deceased">💀 Deceased</span>
+            }
+          </div>
+        </div>
+      </div>
+    </mat-card>
+  }
+</div>
